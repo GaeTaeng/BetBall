@@ -1,0 +1,41 @@
+.user-panel {
+  padding: 20px;
+  background-color: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  min-width: 250px;
+}
+
+.start-btn {
+  background-color: #28a745;
+}
+
+.reset-btn {
+  background-color: #dc3545;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.game-result {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.players-list li {
+  padding: 5px 0;
+}
+
+.players-list li.finished {
+  color: #28a745;
+}
+
+input:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
