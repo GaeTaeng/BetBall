@@ -207,12 +207,14 @@ const GameCanvas = ({ players, isRunning, onFinish, winningRanks }) => {
         ball.draw(ctx);
       });
 
-      requestAnimationFrame(tick);
+      animationId = requestAnimationFrame(tick);
     };
 
-    const animationId = requestAnimationFrame(tick);
+    let animationId = requestAnimationFrame(tick);
 
-    return () => cancelAnimationFrame(animationId);
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
   }, [isRunning, onFinish, players, winningRanks]);
 
   return (
