@@ -1,3 +1,7 @@
 export function getRandomColor() {
-	return "#" + Math.floor(Math.random() * 16777215).toString(16);
+  const value = Math.floor(Math.random() * 0xffffff)
+    .toString(16)
+    .padStart(6, '0');
+
+  return `#${value}`;
 }
