@@ -1,17 +1,37 @@
-// src/components/Ball.js
-export default class Ball {
-  constructor(x, y, radius, color, name, isActive) {
+class Ball {
+  constructor(x, y, radius, color, name) {
     this.x = x;
     this.y = y;
     this.radius = radius;
     this.color = color;
     this.name = name;
-    this.isActive = isActive;
-    this.velocityX = 0;
-    this.velocityY = 0;
+    this.vx = 0;
+    this.vy = 0;
     this.finished = false;
-    this.initialX = x;
-    this.initialY = y;
+  }
+
+  update(gravity, drag, bounds) {
+    if (this.finished) return;
+    this.vy += gravity;
+
+    this.vx *= drag;
+    this.vy *= drag;
+
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x - this.radius < 0) {
+      this.x = this.radius;
+      this.vx = -this.vx * 0.7;
+    }
+    if (this.x + this.radius > bounds.width) {
+      this.x = bounds.width - this.radius;
+      this.vx = -this.vx * 0.7;
+    }
+    if (this.y - this.radius < 0) {
+      this.y = this.radius;
+      this.vy = -this.vy * 0.7;
+    }
   }
 
   draw(ctx) {
@@ -21,18 +41,11 @@ export default class Ball {
     ctx.fill();
     ctx.closePath();
 
-    // 이름 표시
-    ctx.fillStyle = 'black';
-    ctx.font = '12px Arial';
-    ctx.fillText(this.name, this.x - this.radius, this.y - this.radius - 5);
-  }
-
-  reset() {
-    this.x = this.initialX;
-    this.y = this.initialY;
-    this.velocityX = 0;
-    this.velocityY = 0;
-    this.finished = false;
-    this.isActive = false;
+    ctx.fillStyle = '#111';
+    ctx.font = '12px Pretendard, Inter, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(this.name, this.x, this.y - this.radius - 6);
   }
 }
+
+export default Ball;
